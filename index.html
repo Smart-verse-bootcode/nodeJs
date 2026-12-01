@@ -291,6 +291,50 @@ td.rem{min-width:260px;max-width:340px;white-space:normal;line-height:1.45}
 .edtip{margin:14px 0 0;border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.5;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}
 .edtip.p4{background:#f5f3ff;border-color:#ddd6fe;color:#4c1d95}
 .strip i.ed{box-shadow:inset 0 0 0 2px #7c3aed}
+
+/* ---- responsive pop-ups: never taller than the screen, footer always visible ---- */
+.modal{padding:16px;overflow:hidden}
+.mbox{display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+.mtop{flex:none}
+.mbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.mfoot{flex:none;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 28px 18px;border-top:1px solid #eef2f7;background:#fff;box-shadow:0 -10px 20px -14px rgba(15,23,42,.25)}
+.mfoot .btn.pri{padding:12px 24px}
+@media (max-height:820px){
+  .mtop{padding:16px 22px 14px}
+  .mtop h3{font-size:18px;margin:8px 0 2px}
+  .mcheck{width:40px;height:40px;border-radius:12px}
+  .mbody{padding:14px 22px 16px}
+  .mfoot{padding:10px 22px 12px}
+  .mfoot .btn{padding:9px 16px;font-size:13.5px}
+  .edfinal b{font-size:26px}
+  .edstats{margin-top:8px}
+  .edstats span{padding:3px 8px;font-size:11px}
+  .edtip{margin-top:0;padding:8px 12px;font-size:12.5px}
+  .edcal{gap:4px;margin-top:8px}
+  .edcal .d{padding:4px 2px 3px;border-radius:8px}
+  .edcal .d b{font-size:12px}
+  .edcal .d small{font-size:9.5px}
+  .adjrow{margin-top:10px;padding:8px 12px}
+  .adjrow input.adj{padding:6px 8px;font-size:13px}
+  .pal button{padding:5px 10px}
+  .mk b{font-size:19px}
+}
+@media (max-height:640px){
+  .edhead .mcheck,.mtop .mcheck{display:none}
+  .edcal .d{padding:3px 2px 2px}
+  .edcal .d em{display:none}
+  .adjrow .hint{display:none}
+}
+@media (max-width:640px){
+  .modal{padding:8px}
+  .mbox{max-height:calc(100dvh - 16px);border-radius:18px}
+  .edhead{flex-direction:column;gap:6px}
+  .edfinal{text-align:left;margin-right:0}
+  .edcal .d b{font-size:11px}
+  .edcal .d em{display:none}
+  .mfoot{justify-content:stretch}
+  .mfoot .btn{flex:1;justify-content:center}
+}
 /* inline bold inside small text */
 .drop small b{display:inline;font-size:inherit;margin:0;color:#334155}
 @media(max-width:900px){.flow .node .st{font-size:13px}.stepper button span{display:none}}
@@ -305,7 +349,7 @@ td.rem{min-width:260px;max-width:340px;white-space:normal;line-height:1.45}
       <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></div>
       <div><h1>Attendance Builder</h1><p>Breeze Attendance Summary Report → salary-ready Payroll Attendance Register</p></div>
     </div>
-    <div class="pills"><span id="ver">Version v3.5 · 01-12-2026</span><span><b>●</b> Runs in your browser</span><span>No data leaves this page</span><span>DD-MM-YYYY · IST</span></div>
+    <div class="pills"><span id="ver">Version v3.6 · 01-12-2026</span><span><b>●</b> Runs in your browser</span><span>No data leaves this page</span><span>DD-MM-YYYY · IST</span></div>
   </div>
   <div class="flowwrap">
     <svg class="flow" id="flow" viewBox="0 0 1018 150" aria-label="Builder flow">
@@ -416,7 +460,7 @@ td.rem{min-width:260px;max-width:340px;white-space:normal;line-height:1.45}
     </div>
   </section>
   </div>
-  <footer>Attendance Builder · Version v3.5 · 01-12-2026 · dates shown as DD-MM-YYYY · times in IST</footer>
+  <footer>Attendance Builder · Version v3.6 · 01-12-2026 · dates shown as DD-MM-YYYY · times in IST</footer>
 </main>
 <div class="toast hidden" id="toast"></div>
 <div class="modal hidden" id="editModal" role="dialog" aria-modal="true" aria-labelledby="edTitle">
@@ -428,8 +472,8 @@ td.rem{min-width:260px;max-width:340px;white-space:normal;line-height:1.45}
       <div style="margin-top:14px"><label class="f">Pick a code, then click the dates to change</label><div class="pal" id="edPal"></div></div>
       <div class="edcal" id="edCal"></div>
       <div class="adjrow"><div><label for="edOther">Other Adjustment (days)</label><input class="adj" id="edOther" inputmode="decimal" placeholder="0"></div><div><label for="edMela">MELA - EDF (days)</label><input class="adj" id="edMela" inputmode="decimal" placeholder="0"></div><div class="hint">Same as the yellow columns in Excel — Final Payable Days updates at once. Use minus for a cut, e.g. -1.</div></div>
-      <div class="mact" style="margin-top:18px;justify-content:space-between"><button class="btn ghost" id="edReset">Undo all changes for this employee</button><button class="btn pri" id="edDone">Done</button></div>
     </div>
+    <div class="mfoot" style="justify-content:space-between"><button class="btn ghost" id="edReset">Undo all changes for this employee</button><button class="btn pri" id="edDone">Done</button></div>
   </div>
 </div>
 <div class="modal hidden" id="readyModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
@@ -442,8 +486,8 @@ td.rem{min-width:260px;max-width:340px;white-space:normal;line-height:1.45}
     <div class="mbody">
       <div class="mk" id="rmKpi"></div>
       <ul class="mchk" id="rmChk"></ul>
-      <div class="mact"><button class="btn ghost" id="rmReview">Review first</button><button class="btn pri" id="rmDownload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download Excel</button></div>
     </div>
+    <div class="mfoot"><button class="btn ghost" id="rmReview">Review first</button><button class="btn pri" id="rmDownload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download Excel</button></div>
   </div>
 </div>
 
