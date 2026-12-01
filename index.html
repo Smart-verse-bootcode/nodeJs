@@ -56,7 +56,7 @@ tr:hover td{background:#fafcff}
 .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
 .b-red{background:#fee2e2;color:#991b1b}.b-amb{background:#fef3c7;color:#92400e}.b-grn{background:#dcfce7;color:#166534}.b-blu{background:#dbeafe;color:#1e40af}.b-gry{background:#f1f5f9;color:#475569}
 .strip{display:flex;gap:2px}
-.strip i{width:15px;height:20px;border-radius:3px;display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.strip i{width:13px;height:20px;border-radius:3px;display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700;font-family:'JetBrains Mono',monospace}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:11.5px;padding:3px 9px;border-radius:20px;background:#fef3c7;color:#92400e;font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
@@ -248,6 +248,49 @@ tbody tr{transition:background .2s}
 .btn.ghost{background:#fff;border:1px solid #cbd5e1;color:#0f172a}
 .btn.ghost:hover{background:#f8fafc}
 @media(max-width:640px){.mk{grid-template-columns:1fr}}
+/* table: sorting, filters, inline inputs */
+th.sortable{cursor:pointer;user-select:none;transition:color .15s}
+th.sortable:hover{color:#1d4ed8}
+th.sortable::after{content:" ↕";opacity:.35;font-size:10px}
+th.sortable.asc::after{content:" ▲";opacity:1;color:#1d4ed8}
+th.sortable.desc::after{content:" ▼";opacity:1;color:#1d4ed8}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-2px 0 12px}
+.fbar select{width:auto;min-width:150px;padding:7px 10px;font-size:12.5px;border-radius:9px}
+.fbar .clr{font-size:12px;font-weight:700;color:#1d4ed8;cursor:pointer;border:0;background:none}
+input.adj{width:64px;padding:6px 7px;border:1px solid #fcd34d;background:#fffbeb;border-radius:8px;font:600 12.5px Inter,sans-serif;text-align:right;color:#78350f}
+input.adj:focus{outline:2px solid #fde68a;border-color:#f59e0b;background:#fff}
+input.adj.has{background:#fde68a;border-color:#f59e0b}
+.adjrow{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a}
+.adjrow label{font-size:11.5px;font-weight:700;color:#78350f;display:block;margin-bottom:4px}
+.adjrow input.adj{width:110px;font-size:14px;padding:8px 10px}
+.adjrow .hint{flex:1;min-width:200px}
+td.rem{min-width:260px;max-width:340px;white-space:normal;line-height:1.45}
+/* attendance editor */
+#pBody tr[data-code]{cursor:pointer}
+#pBody tr[data-code]:hover td{background:#f5f3ff}
+.edbox{width:min(880px,100%)}
+.edhead{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.edhead .who{flex:1;min-width:240px}
+.edhead h3{margin:10px 0 2px}
+.edstats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.edstats span{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.edfinal{text-align:right;margin-right:44px}
+.edfinal small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#a5b4fc;font-weight:700}
+.edfinal b{font:800 34px Sora,Inter,sans-serif;color:#6ee7b7}
+.edfinal i{display:block;font-style:normal;font-size:12px;color:#c7d2fe}
+.edcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.edcal .dh{font-size:10.5px;font-weight:800;color:#64748b;text-align:center;text-transform:uppercase;letter-spacing:.05em}
+.edcal .d{position:relative;border-radius:10px;padding:7px 4px 6px;text-align:center;cursor:pointer;border:1px solid rgba(0,0,0,.06);user-select:none;transition:transform .12s,box-shadow .12s}
+.edcal .d:hover{transform:translateY(-2px);box-shadow:0 6px 14px -6px rgba(15,23,42,.35)}
+.edcal .d small{display:block;font-size:10px;opacity:.75;font-weight:600}
+.edcal .d b{font:700 13px 'JetBrains Mono',monospace}
+.edcal .d em{display:block;font-style:normal;font-size:9.5px;font-weight:700;opacity:.8;margin-top:1px}
+.edcal .d.ed{outline:3px solid #7c3aed;outline-offset:-3px}
+.edcal .d.sw{outline:3px solid #7f1d1d;outline-offset:-3px}
+.edcal .d.na{cursor:not-allowed;opacity:.5}
+.edtip{margin:14px 0 0;border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.5;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}
+.edtip.p4{background:#f5f3ff;border-color:#ddd6fe;color:#4c1d95}
+.strip i.ed{box-shadow:inset 0 0 0 2px #7c3aed}
 /* inline bold inside small text */
 .drop small b{display:inline;font-size:inherit;margin:0;color:#334155}
 @media(max-width:900px){.flow .node .st{font-size:13px}.stepper button span{display:none}}
@@ -262,7 +305,7 @@ tbody tr{transition:background .2s}
       <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></div>
       <div><h1>Attendance Builder</h1><p>Breeze Attendance Summary Report → salary-ready Payroll Attendance Register</p></div>
     </div>
-    <div class="pills"><span id="ver">Version v3.0 · 25-11-2026</span><span><b>●</b> Runs in your browser</span><span>No data leaves this page</span><span>DD-MM-YYYY · IST</span></div>
+    <div class="pills"><span id="ver">Version v3.5 · 01-12-2026</span><span><b>●</b> Runs in your browser</span><span>No data leaves this page</span><span>DD-MM-YYYY · IST</span></div>
   </div>
   <div class="flowwrap">
     <svg class="flow" id="flow" viewBox="0 0 1018 150" aria-label="Builder flow">
@@ -311,11 +354,13 @@ tbody tr{transition:background .2s}
     <div class="grid4">
       <div><label class="f">Salary month</label><select id="sMonth"></select></div>
       <div><label class="f">Attendance cut-off</label><select id="sCut"></select><div class="hint" id="cutHint"></div></div>
-      <div><label class="f">Leave (L) is paid?</label><select id="sLeave"><option value="0" selected>No — deduct every leave day</option><option value="1">Yes — leave counts as payable</option></select><div class="hint">Company rule: every leave day is deducted.</div></div>
+      <div><label class="f">Pay for Leave (L) days</label><select id="sLeave"><option value="0" selected>No — deduct every leave day</option><option value="1">Yes — leave counts as payable</option></select><div class="hint">Company rule: every leave day is deducted.</div></div>
       <div><label class="f">Early Going (EG) deduction</label><select id="sEG"><option value="0">No deduction</option><option value="2">1 day for every 2 EG</option><option value="3" selected>1 day for every 3 EG</option><option value="4">1 day for every 4 EG</option><option value="5">1 day for every 5 EG</option></select><div class="hint">Company rule: 3 Early Going = 1 day deducted.</div></div>
+      <div><label class="f">First Call miss (P5) deduction</label><select id="sP5"><option value="1" selected>1 day cut for every P5 day</option><option value="0.5">Half day cut for every P5 day</option><option value="0">No deduction</option></select><div class="hint">Company rule: P5 = first call missed, full day deducted.</div></div>
       <div><label class="f">Auto Logout (P3) deduction</label><label class="tg" style="border:1px solid #cbd5e1;border-radius:9px;padding:9px 11px"><input type="checkbox" id="sP3"> Apply: 1 day for every 3 P3</label><div class="hint">Off = No Logout days are only counted, not deducted.</div></div>
     </div>
     <div class="toggles">
+      <label class="tg"><input type="checkbox" id="sSand" checked> <span><b>Sandwich rule</b> — week off / holiday between two absent or leave days becomes AB</span></label>
       <label class="tg"><input type="checkbox" id="sHide" checked> Hide test IDs (manager, demo)</label>
       <label class="tg"><input type="checkbox" id="sUnm" checked> Include employees not found in Employee Master</label>
     </div>
@@ -349,19 +394,44 @@ tbody tr{transition:background .2s}
     <div class="legend" id="legend"></div>
     <div class="bar">
       <input type="search" id="q" placeholder="Search name, code, head…">
-      <div class="seg" id="flt"><button data-f="all" class="on">All</button><button data-f="att">Needs attention</button><button data-f="inact">Inactive</button><button data-f="nm">Not in master</button><button data-f="man">Manual</button></div>
+      <div class="seg" id="flt"><button data-f="all" class="on">All</button><button data-f="att">Needs attention</button><button data-f="inact">Inactive</button><button data-f="nm">Not in master</button><button data-f="man">Manual</button><button data-f="sw">Sandwich</button><button data-f="ed">Edited</button><button data-f="co">Has P4</button></div>
       <span style="flex:1"></span><span class="hint" id="cnt"></span>
     </div>
-    <div class="tbl"><table><thead><tr><th>Employee</th><th>Location / Company</th><th>Day codes</th><th class="num">Absent</th><th class="num">Payable</th><th class="num col-cut">Prev. Month</th><th class="num col-cut">Assumed</th><th class="num">Final</th><th>Remarks</th></tr></thead><tbody id="pBody"></tbody></table></div>
+    <div class="fbar" id="fbar">
+      <select id="fLoc"><option value="">All locations</option></select>
+      <select id="fCo"><option value="">All companies</option></select>
+      <select id="fDes"><option value="">All designations</option></select>
+      <select id="fHead"><option value="">All reporting heads</option></select>
+      <button class="clr" id="fClear">Clear filters</button>
+    </div>
+    <div class="tbl"><table><thead><tr id="pHead">
+      <th class="sortable" data-sort="name">Employee</th><th class="sortable" data-sort="location">Location / Company</th><th>Day codes</th>
+      <th class="num sortable" data-sort="AB">Absent</th><th class="num sortable" data-sort="P4">P4</th><th class="num sortable" data-sort="payable">Payable</th>
+      <th class="num col-cut sortable" data-sort="prevAdj">Prev. Month</th><th class="num col-cut sortable" data-sort="assumed">Assumed</th>
+      <th class="num sortable" data-sort="other" title="Other Adjustment (+ / − days)">Other adj.</th><th class="num sortable" data-sort="mela" title="MELA - EDF days">MELA-EDF</th>
+      <th class="num sortable" data-sort="final">Final</th><th>Remarks</th></tr></thead><tbody id="pBody"></tbody></table></div>
     <div class="exp" style="margin-top:18px">
       <div class="hint" style="max-width:640px">The Excel keeps your familiar salary sheet layout, with live formulas in every count column, colour-coded day codes, yellow input columns (Other Adjustment, MELA-EDF) and a full calculation explanation at the end of the sheet.</div>
       <button class="btn pri" id="exportBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download Excel</button>
     </div>
   </section>
   </div>
-  <footer>Attendance Builder · Version v3.0 · 25-11-2026 · dates shown as DD-MM-YYYY · times in IST</footer>
+  <footer>Attendance Builder · Version v3.5 · 01-12-2026 · dates shown as DD-MM-YYYY · times in IST</footer>
 </main>
 <div class="toast hidden" id="toast"></div>
+<div class="modal hidden" id="editModal" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <div class="mbox edbox">
+    <button class="mclose" id="edClose" aria-label="Close">×</button>
+    <div class="mtop"><div class="edhead" id="edHead"></div></div>
+    <div class="mbody">
+      <div id="edTip"></div>
+      <div style="margin-top:14px"><label class="f">Pick a code, then click the dates to change</label><div class="pal" id="edPal"></div></div>
+      <div class="edcal" id="edCal"></div>
+      <div class="adjrow"><div><label for="edOther">Other Adjustment (days)</label><input class="adj" id="edOther" inputmode="decimal" placeholder="0"></div><div><label for="edMela">MELA - EDF (days)</label><input class="adj" id="edMela" inputmode="decimal" placeholder="0"></div><div class="hint">Same as the yellow columns in Excel — Final Payable Days updates at once. Use minus for a cut, e.g. -1.</div></div>
+      <div class="mact" style="margin-top:18px;justify-content:space-between"><button class="btn ghost" id="edReset">Undo all changes for this employee</button><button class="btn pri" id="edDone">Done</button></div>
+    </div>
+  </div>
+</div>
 <div class="modal hidden" id="readyModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
   <div class="mbox">
     <button class="mclose" id="rmClose" aria-label="Close">×</button>
@@ -469,7 +539,37 @@ tbody tr{transition:background .2s}
   }
   // Classify one code -> day type. Any combination is allowed (P3EG, EGP3, HDP3, P5P3, P4P3, HDEG...).
   // Priority: AB > HD > EG > L > P4 > WO > H > P. P3 / P5 are flags counted separately.
-  const PRIORITY = ['AB', 'HD', 'EG', 'L', 'P4', 'WO'];
+  const PRIORITY = ['AB', 'HD', 'EG', 'PL', 'L', 'P4', 'WO'];
+  // count day types + flags for one employee
+  function tally(cells, keys) {
+    const counts = { WO: 0, H: 0, P: 0, P4: 0, L: 0, PL: 0, HD: 0, EG: 0, AB: 0, OTHER: 0, NA: 0, P3: 0, P5: 0, BLANK: 0 };
+    const others = new Set();
+    keys.forEach(k => {
+      const c = cells[k] || ''; const t = classify(c);
+      counts[t]++;
+      if (t === 'OTHER') others.add(c);
+      if (c.includes('P3')) counts.P3++;
+      if (c.includes('P5')) counts.P5++;
+    });
+    return { counts, others };
+  }
+  // Sandwich rule: a run of WO / Holiday days with Absent or Leave on BOTH sides becomes AB.
+  function applySandwich(cells, keys, locked) {
+    const off = c => { const t = classify(c || ''); return t === 'WO' || t === 'H'; };
+    const lk = k => locked && locked.has(k);
+    const gap = c => { const t = classify(c || ''); return t === 'AB' || t === 'L'; };
+    const changed = [];
+    let i = 0;
+    while (i < keys.length) {
+      if (!off(cells[keys[i]])) { i++; continue; }
+      let j = i; while (j + 1 < keys.length && off(cells[keys[j + 1]])) j++;
+      if (i > 0 && j < keys.length - 1 && gap(cells[keys[i - 1]]) && gap(cells[keys[j + 1]])) {
+        for (let x = i; x <= j; x++) { if (lk(keys[x])) continue; cells[keys[x]] = 'AB'; changed.push(keys[x]); }
+      }
+      i = j + 1;
+    }
+    return changed;
+  }
   function classify(code) {
     if (!code) return 'BLANK';
     if (code === '-') return 'NA';
@@ -781,7 +881,7 @@ tbody tr{transition:background .2s}
   function isTestId(e) { return /^(manager|admin|test)/i.test(e.code) || /\bDEMO\b/i.test(e.rawName) || /^(MANAGER|ADMIN)$/i.test(clean(e.rawName)); }
 
   function dayValue(type, leavePaid) {
-    return { P: 1, WO: 1, H: 1, P4: 1, EG: 1, L: leavePaid ? 1 : 0, HD: 0.5, AB: 0 }[type] ?? 0;
+    return { P: 1, WO: 1, H: 1, P4: 1, EG: 1, PL: 1, L: leavePaid ? 1 : 0, HD: 0.5, AB: 0 }[type] ?? 0;
   }
 
   function buildModel(breeze, masterData, opts) {
@@ -840,8 +940,8 @@ tbody tr{transition:background .2s}
       const baseCells = {}; const manualDays = [];
       const dol = (m && m.dol) || ns.dol;
       const doj = m && m.doj ? m.doj : null;
-      const cells = {}; const counts = { WO: 0, H: 0, P: 0, P4: 0, L: 0, HD: 0, EG: 0, AB: 0, OTHER: 0, NA: 0, P3: 0, P5: 0, BLANK: 0 };
-      const others = new Set(); let holApplied = 0;
+      const cells = {}; let holApplied = 0;
+      const preEdit = {}; const editedDays = []; const locked = new Set(); const edits = (opts.edits && opts.edits[e.code]) || {};
       gridDates.forEach(k => {
         let c = e.days[k] !== undefined ? e.days[k] : '';
         if ((dol && k > dol) || (doj && k < doj)) c = '-';
@@ -852,20 +952,27 @@ tbody tr{transition:background .2s}
         }
         baseCells[k] = c;
         if (mix && mix.days && mix.days[k] && c !== '-') { c = mix.days[k]; manualDays.push(k); }
+        preEdit[k] = c;
+        const ed = edits[k];
+        if (ed && c !== '-') { locked.add(k); if (ed !== c) editedDays.push({ k, from: c, to: ed }); c = ed; }
         cells[k] = c;
-        const t = classify(c);
-        counts[t]++;
-        if (t === 'OTHER') others.add(c);
-        if (c.includes('P3')) counts.P3++;
-        if (c.includes('P5')) counts.P5++;
       });
-      const total = counts.WO + counts.H + counts.P + counts.P4 + counts.L + counts.HD + counts.EG + counts.AB;
+      if (opts.sandwich && locked.size) {
+        // a day the user kept as it is (e.g. WO) that the sandwich rule would have turned into AB
+        const would = applySandwich(Object.assign({}, cells), gridDates);
+        would.forEach(k => { if (locked.has(k) && !editedDays.some(x => x.k === k)) editedDays.push({ k, from: 'AB (sandwich)', to: cells[k] }); });
+        editedDays.sort((a, b) => a.k < b.k ? -1 : 1);
+      }
+      const sandwichDays = opts.sandwich ? applySandwich(cells, gridDates, locked) : [];
+      const { counts, others } = tally(cells, gridDates);
+      const total = counts.WO + counts.H + counts.P + counts.P4 + counts.L + counts.PL + counts.HD + counts.EG + counts.AB;
       const grand = gridDates.length - counts.NA - counts.BLANK;
       const hdDed = counts.HD * 0.5;
       const lDed = opts.leavePaid ? 0 : counts.L;
       const egDed = opts.egN > 0 ? Math.floor(counts.EG / opts.egN) : 0;
       const p3Ded = opts.p3N > 0 ? Math.floor(counts.P3 / opts.p3N) : 0;
-      const payable = total - counts.AB - hdDed - lDed - egDed - p3Ded;
+      const p5Ded = (opts.p5Val || 0) * counts.P5;
+      const payable = total - counts.AB - hdDed - lDed - egDed - p3Ded - p5Ded;
       // assumed days after cut-off
       let assumed = dim - cutoff;
       const inactive = /inactive/i.test(e.status) || !!dol;
@@ -905,13 +1012,23 @@ tbody tr{transition:background .2s}
       if (!m) remarks.push('Not found in Employee Master');
       else if (opts.matchInfo && opts.matchInfo[e.code] && opts.matchInfo[e.code].how && !/Exact|Emp Code/.test(opts.matchInfo[e.code].how))
         remarks.push('Name matched to master as "' + m.name + '"');
+      const dd = k => k.slice(8) + '-' + k.slice(5, 7);
+      const p4Days = gridDates.filter(k => /P4/.test(cells[k] || ''));
+      const compOff = p4Days.length ? editedDays.filter(x => x.to === 'PL' || x.to === 'WO') : [];
+      const otherEd = editedDays.filter(x => !compOff.includes(x));
+      if (compOff.length) remarks.push('Comp-off for P4 (' + p4Days.map(dd).join(', ') + '): ' + compOff.map(x => dd(x.k) + ' ' + (x.from || 'blank') + '→' + x.to).join(', '));
+      if (otherEd.length) remarks.push('Edited in tool: ' + otherEd.map(x => dd(x.k) + ' ' + (x.from || 'blank') + '→' + x.to).join(', '));
+      if (sandwichDays.length) remarks.push('Sandwich rule: ' + rangeText(sandwichDays) + ' set to AB (absent / leave on both sides)');
+      if (counts.P5 && opts.p5Val) remarks.push('First call missed (P5) on ' + counts.P5 + ' day(s)');
       if (others.size) remarks.push('Unknown code(s): ' + [...others].join(', '));
       if (counts.BLANK && !dol) remarks.push(counts.BLANK + ' day(s) blank in report');
-      const final = payable + prevAdj + assumed;
+      const aj = (opts.adj && opts.adj[e.code]) || {};
+      const other = +aj.other || 0, mela = +aj.mela || 0;
+      const final = payable + prevAdj + assumed + other + mela;
       rows.push({
         state: e.state, code: e.code, name: ns.name, head: e.head.replace(/\s+/g, ' ').trim(), desig: e.desig,
         company: m ? m.company : '', doj, dol, status: inactive ? 'Inactive' : (e.status || 'Active'),
-        location: locState, cells, counts, total, grand, hdDed, lDed, egDed, p3Ded, payable, assumed, prevAdj, prevSeen, final,
+        location: locState, cells, preEdit, editedDays, compOff: compOff.length, other, mela, adjKey: e.code, counts, total, grand, hdDed, lDed, egDed, p3Ded, p5Ded, sandwichDays, payable, assumed, prevAdj, prevSeen, final,
         remarks: remarks.join('; '), holApplied, woApplied, baseCells, manualDays, manual: mix ? (mix.source || 'register') : undefined, mkey: mix ? mix.user.key : undefined, weekOff: wo ? (woDays.length ? woDays.map(d => DAYS[d]).join(' & ') : wo.text) : '', matched: !!m
       });
     });
@@ -921,7 +1038,7 @@ tbody tr{transition:background .2s}
       const u = me.user;
       const hol = {};
       if (me.mode !== 'full' && me.holId && lists[me.holId]) lists[me.holId].items.forEach(it => { hol[it.key] = it.name; });
-      const cells = {}; const counts = { WO: 0, H: 0, P: 0, P4: 0, L: 0, HD: 0, EG: 0, AB: 0, OTHER: 0, NA: 0, P3: 0, P5: 0, BLANK: 0 };
+      const cells = {};
       gridDates.forEach(k => {
         let c = 'P';
         if (me.mode !== 'full') {
@@ -930,22 +1047,27 @@ tbody tr{transition:background .2s}
           if (me.days && me.days[k]) c = me.days[k];
         }
         cells[k] = c;
-        counts[classify(c)]++;
       });
-      const total = counts.WO + counts.H + counts.P + counts.P4 + counts.L + counts.HD + counts.EG + counts.AB;
+      const sandwichDays = opts.sandwich && me.mode !== 'full' ? applySandwich(cells, gridDates) : [];
+      const { counts } = tally(cells, gridDates);
+      const total = counts.WO + counts.H + counts.P + counts.P4 + counts.L + counts.PL + counts.HD + counts.EG + counts.AB;
       const hdDed = counts.HD * 0.5;
       const lDed = opts.leavePaid ? 0 : counts.L;
       const egDed = opts.egN > 0 ? Math.floor(counts.EG / opts.egN) : 0;
-      const payable = total - counts.AB - hdDed - lDed - egDed;
+      const p5Ded = (opts.p5Val || 0) * counts.P5;
+      const payable = total - counts.AB - hdDed - lDed - egDed - p5Ded;
       const assumed = dim - cutoff;
       const remarks = [me.source === 'biometric' ? 'Based on Biometric Attendance Detail' : 'Based on Register Manual Entries'];
       if (me.mode === 'full') remarks.push('Full attendance');
       if (me.breezeCode) remarks.push('Breeze data replaced by manual entry');
+      if (sandwichDays.length) remarks.push('Sandwich rule: ' + rangeText(sandwichDays) + ' set to AB (absent / leave on both sides)');
       rows.push({
         state: (u.state || '').toUpperCase(), code: u.code || me.breezeCode || '', name: u.name, phone: u.phone || '', mkey: u.key, head: u.head || '', desig: u.desig || '',
         company: u.company || '', doj: null, dol: null, status: 'Active', location: canonState(u.state),
-        cells, counts, total, grand: gridDates.length, hdDed, lDed, egDed, p3Ded: 0, payable, assumed, prevAdj: 0, prevSeen: 0,
-        final: payable + assumed, remarks: remarks.join('; '), holApplied: 0, matched: true, manual: me.source || 'register', manualDays: gridDates.slice(), baseCells: {}
+        cells, counts, total, grand: gridDates.length, hdDed, lDed, egDed, p3Ded: 0, p5Ded, sandwichDays, payable, assumed, prevAdj: 0, prevSeen: 0,
+        final: payable + assumed + (+((opts.adj || {})[u.key] || {}).other || 0) + (+((opts.adj || {})[u.key] || {}).mela || 0),
+        other: +((opts.adj || {})[u.key] || {}).other || 0, mela: +((opts.adj || {})[u.key] || {}).mela || 0, adjKey: u.key, compOff: 0,
+        remarks: remarks.join('; '), holApplied: 0, matched: true, manual: me.source || 'register', manualDays: gridDates.slice(), baseCells: {}
       });
     });
     const bcodes = new Set(breeze.emps.map(e => e.code.toUpperCase()));
@@ -964,7 +1086,7 @@ tbody tr{transition:background .2s}
   const CODE_STYLE = {
     P: { bg: 'FFDCFCE7', fg: 'FF166534' }, AB: { bg: 'FFFEE2E2', fg: 'FFB91C1C' }, WO: { bg: 'FFE5E7EB', fg: 'FF374151' },
     H: { bg: 'FFFEF08A', fg: 'FF713F12' }, L: { bg: 'FFC4B5FD', fg: 'FF3B0764' }, HD: { bg: 'FFFDBA74', fg: 'FF7C2D12' },
-    EG: { bg: 'FFF9A8D4', fg: 'FF831843' }, P4: { bg: 'FFDBEAFE', fg: 'FF1E40AF' }, FLAG: { bg: 'FFCCFBF1', fg: 'FF0F766E' },
+    EG: { bg: 'FFF9A8D4', fg: 'FF831843' }, P4: { bg: 'FFDBEAFE', fg: 'FF1E40AF' }, PL: { bg: 'FF6EE7B7', fg: 'FF064E3B' }, FLAG: { bg: 'FFCCFBF1', fg: 'FF0F766E' },
     NA: { bg: 'FFF3F4F6', fg: 'FF9CA3AF' }, OTHER: { bg: 'FFFF0000', fg: 'FFFFFFFF' }, BLANK: { bg: 'FFFFFFFF', fg: 'FF9CA3AF' }
   };
   function codeStyle(c) {
@@ -997,11 +1119,11 @@ tbody tr{transition:background .2s}
     const SUM = [
       { k: 'grand', h: 'Grand Total', g: 'DAY COUNT', w: 8 },
       { k: 'WO', h: 'WO', g: 'DAY COUNT' }, { k: 'H', h: 'Holiday', g: 'DAY COUNT' }, { k: 'P', h: 'Present', g: 'DAY COUNT' },
-      { k: 'P4', h: 'WO Worked (P4)', g: 'DAY COUNT' }, { k: 'L', h: 'Leave Taken', g: 'DAY COUNT' }, { k: 'HD', h: 'Half Day', g: 'DAY COUNT' },
+      { k: 'P4', h: 'WO Worked (P4)', g: 'DAY COUNT' }, { k: 'L', h: 'Leave Taken', g: 'DAY COUNT' }, { k: 'PL', h: 'Paid Leave (PL)', g: 'DAY COUNT' }, { k: 'HD', h: 'Half Day', g: 'DAY COUNT' },
       { k: 'EG', h: 'Early Going', g: 'DAY COUNT' }, { k: 'AB', h: 'Absent', g: 'DAY COUNT' }, { k: 'total', h: 'TOTAL', g: 'DAY COUNT' },
-      { k: 'P3', h: 'No Logout (P3)', g: 'FLAGS' }, { k: 'P5', h: 'No First Call (P5)', g: 'FLAGS' },
+      { k: 'P3', h: 'No Logout (P3)', g: 'FLAGS' }, { k: 'P5', h: 'No First Call (P5)', g: 'FLAGS' }, { k: 'compOff', h: 'Comp-off Given (PL / WO for P4)', g: 'FLAGS', w: 11 },
       { k: 'hdDed', h: 'Half Day Deduction', g: 'DEDUCTIONS' }, { k: 'lDed', h: 'Leave Deduction', g: 'DEDUCTIONS' },
-      { k: 'egDed', h: 'Early Going Deduction', g: 'DEDUCTIONS' }, { k: 'p3Ded', h: 'Auto Logout Deduction', g: 'DEDUCTIONS' },
+      { k: 'egDed', h: 'Early Going Deduction', g: 'DEDUCTIONS' }, { k: 'p3Ded', h: 'Auto Logout Deduction', g: 'DEDUCTIONS' }, { k: 'p5Ded', h: 'First Call Miss Deduction', g: 'DEDUCTIONS' },
       { k: 'payable', h: 'Payable Days as per Breeze', g: 'PAYABLE', w: 11 }, { k: 'other', h: 'Other Adjustment', g: 'PAYABLE', input: 1 },
       { k: 'mela', h: 'MELA - EDF', g: 'PAYABLE', input: 1 }, { k: 'prevAdj', h: 'Previous Month ' + prevLbl + ' Status', g: 'PAYABLE', w: 12, input: 1 },
       { k: 'assumed', h: mName + ' ' + asLbl + ' (Assumed)', g: 'PAYABLE', w: 12 }, { k: 'final', h: 'Final Payable Days', g: 'PAYABLE', w: 11 },
@@ -1076,10 +1198,11 @@ tbody tr{transition:background .2s}
 
     // rules block location (after data + totals + gap)
     const firstData = 5, lastData = 4 + model.rows.length, totRow = lastData + 1;
-    const ruleTop = totRow + 3;
-    const R = { leave: ruleTop + 2, eg: ruleTop + 3, p3: ruleTop + 4 }; // value cells in column D
+    const RULES_SHEET = 'Rules & Calculation';
+    const ruleTop = 4;
+    const R = { leave: ruleTop + 2, eg: ruleTop + 3, p3: ruleTop + 4, p5: ruleTop + 5 }; // value cells in column D of the rules sheet
     const RV = 'D';
-    const ref = r => '$' + RV + '$' + r;
+    const ref = r => "'" + RULES_SHEET + "'!$" + RV + '$' + r;
 
     const dL = colL(d0), dLast = colL(d0 + nD - 1);
     const L = k => colL(SC[k]);
@@ -1103,6 +1226,15 @@ tbody tr{transition:background .2s}
         const cs = codeStyle(v);
         c.fill = fill(cs.bg); c.font = { size: 9, bold: true, color: { argb: cs.fg } };
         c.alignment = { horizontal: 'center', vertical: 'middle' }; c.border = box;
+        if (r.sandwichDays && r.sandwichDays.includes(k)) {
+          const rb = { style: 'medium', color: { argb: 'FF7F1D1D' } };
+          c.border = { top: rb, left: rb, bottom: rb, right: rb };
+          c.fill = fill('FFFCA5A5'); c.font = { size: 9, bold: true, color: { argb: 'FF7F1D1D' } };
+        }
+        if (r.editedDays && r.editedDays.some(x => x.k === k)) {
+          const pb = { style: 'medium', color: { argb: 'FF7C3AED' } };
+          c.border = { top: pb, left: pb, bottom: pb, right: pb };
+        }
         if (r.manualDays && r.manualDays.includes(k) && !(r.manualDays.length === nD && !r.baseCells[k])) {
           const bl = { style: 'medium', color: { argb: 'FF2563EB' } };
           c.border = { top: bl, left: bl, bottom: bl, right: bl };
@@ -1117,7 +1249,7 @@ tbody tr{transition:background .2s}
         grand: ['COUNTA(' + rng + ')-COUNTIF(' + rng + ',"-")', r.grand],
         WO: [typeF.WO, r.counts.WO], H: ['COUNTIF(' + rng + ',"H")', r.counts.H],
         P: [prio('P', PRIORITY), r.counts.P],
-        P4: [typeF.P4, r.counts.P4], L: [typeF.L, r.counts.L],
+        P4: [typeF.P4, r.counts.P4], L: [typeF.L, r.counts.L], PL: [typeF.PL, r.counts.PL],
         HD: [typeF.HD, r.counts.HD], EG: [typeF.EG, r.counts.EG],
         AB: [typeF.AB, r.counts.AB],
         total: ['SUM(' + L('WO') + rr + ':' + L('AB') + rr + ')', r.total],
@@ -1126,13 +1258,17 @@ tbody tr{transition:background .2s}
         lDed: ['IF(' + ref(R.leave) + '="Yes",0,' + L('L') + rr + ')', r.lDed],
         egDed: ['IF(' + ref(R.eg) + '=0,0,INT(' + L('EG') + rr + '/' + ref(R.eg) + '))', r.egDed],
         p3Ded: ['IF(' + ref(R.p3) + '=0,0,INT(' + L('P3') + rr + '/' + ref(R.p3) + '))', r.p3Ded],
-        payable: [L('total') + rr + '-' + L('AB') + rr + '-' + L('hdDed') + rr + '-' + L('lDed') + rr + '-' + L('egDed') + rr + '-' + L('p3Ded') + rr, r.payable],
+        p5Ded: [L('P5') + rr + '*' + ref(R.p5), r.p5Ded],
+        payable: [L('total') + rr + '-' + L('AB') + rr + '-' + L('hdDed') + rr + '-' + L('lDed') + rr + '-' + L('egDed') + rr + '-' + L('p3Ded') + rr + '-' + L('p5Ded') + rr, r.payable],
         final: [['payable', 'other', 'mela', 'prevAdj', 'assumed'].filter(k => SC[k]).map(k => 'N(' + L(k) + rr + ')').join('+'), r.final]
       };
       SUM.forEach(s => {
         const c = row.getCell(SC[s.k]);
         if (f[s.k]) c.value = { formula: f[s.k][0], result: f[s.k][1] };
         else if (s.k === 'prevAdj') c.value = model.prevDates.length ? r.prevAdj : null;
+        else if (s.k === 'other') c.value = r.other ? r.other : null;
+        else if (s.k === 'mela') c.value = r.mela ? r.mela : null;
+        else if (s.k === 'compOff') c.value = r.compOff || 0;
         else if (s.k === 'assumed') c.value = r.assumed;
         else if (s.k === 'remarks') c.value = r.remarks || null;
         else c.value = null;
@@ -1144,7 +1280,7 @@ tbody tr{transition:background .2s}
         if (s.k === 'total' || s.k === 'payable') c.font = { size: 10, bold: true, color: { argb: C.ink } };
         if (s.k === 'final') { c.font = { size: 11, bold: true, color: { argb: 'FF065F46' } }; c.fill = fill('FFD1FAE5'); }
         if (s.k === 'remarks') c.font = { size: 9, italic: true, color: { argb: r.remarks ? 'FF9A3412' : C.mute } };
-        if (['hdDed', 'lDed', 'egDed', 'p3Ded', 'payable', 'final', 'prevAdj', 'other', 'mela', 'assumed'].includes(s.k)) c.numFmt = 'General;[Red]-General;0';
+        if (['hdDed', 'lDed', 'egDed', 'p3Ded', 'p5Ded', 'payable', 'final', 'prevAdj', 'other', 'mela', 'assumed'].includes(s.k)) c.numFmt = 'General;[Red]-General;0';
       });
       if (r.grand !== r.total) row.getCell(SC.total).fill = fill('FFFECACA');
     });
@@ -1168,7 +1304,7 @@ tbody tr{transition:background .2s}
       SUM.forEach(s => {
         if (s.k === 'remarks') return;
         const cl = colL(SC[s.k]);
-        const val = model.rows.reduce((a, r) => a + (+({ grand: r.grand, total: r.total, hdDed: r.hdDed, lDed: r.lDed, egDed: r.egDed, p3Ded: r.p3Ded, payable: r.payable, final: r.final, prevAdj: r.prevAdj, assumed: r.assumed }[s.k] ?? r.counts[s.k] ?? 0) || 0), 0);
+        const val = model.rows.reduce((a, r) => a + (+({ grand: r.grand, total: r.total, hdDed: r.hdDed, lDed: r.lDed, egDed: r.egDed, p3Ded: r.p3Ded, p5Ded: r.p5Ded, other: r.other || 0, mela: r.mela || 0, compOff: r.compOff || 0, payable: r.payable, final: r.final, prevAdj: r.prevAdj, assumed: r.assumed }[s.k] ?? r.counts[s.k] ?? 0) || 0), 0);
         tr.getCell(SC[s.k]).value = { formula: 'SUM(' + cl + firstData + ':' + cl + lastData + ')', result: val };
         tr.getCell(SC[s.k]).numFmt = 'General;[Red]-General;0';
       });
@@ -1179,95 +1315,14 @@ tbody tr{transition:background .2s}
     ws.autoFilter = { from: { row: 4, column: 1 }, to: { row: Math.max(lastData, 4), column: lastCol } };
     ws.pageSetup.printTitlesRow = '3:4';
 
-    /* ---- Rules + explanation block ---- */
-    let r = ruleTop;
-    const sec = (row, text, color) => {
-      ws.mergeCells(row, 2, row, 14);
-      const c = ws.getCell(row, 2); c.value = text;
-      c.font = { bold: true, size: 12, color: { argb: C.white } }; c.fill = fill(color || C.navy);
-      c.alignment = { vertical: 'middle', indent: 1 }; ws.getRow(row).height = 22;
-    };
-    sec(r, 'PAYROLL RULES  (change the yellow value — all formulas above recalculate)');
-    const hdr = ws.getRow(r + 1);
-    [['B', 'Rule'], ['D', 'Value'], ['E', 'What it means']].forEach(([col, v]) => {
-      const c = hdr.getCell(col); c.value = v; c.font = { bold: true, size: 10, color: { argb: C.navy } }; c.fill = fill('FFE2E8F0');
-    });
-    ws.mergeCells(r + 1, 2, r + 1, 3); ws.mergeCells(r + 1, 5, r + 1, 14);
-    const rules = [
-      [R.leave, 'Leave (L) is paid?', model.opts.leavePaid ? 'Yes' : 'No', 'Yes = leave day counts as payable. No = every L is deducted (Leave Deduction column).'],
-      [R.eg, 'Early Going: 1 day cut for every', model.opts.egN, '0 = no deduction. Example 3 = every 3 Early Going (EG) days cut 1 day (whole days only).'],
-      [R.p3, 'No Logout (P3): 1 day cut for every', model.opts.p3N, '0 = no deduction. Example 3 = every 3 No-Logout days cut 1 day (whole days only).']
-    ];
-    rules.forEach(([row, a, v, d]) => {
-      ws.mergeCells(row, 2, row, 3); ws.mergeCells(row, 5, row, 14);
-      const ca = ws.getCell(row, 2); ca.value = a; ca.font = { bold: true, size: 10 }; ca.border = box;
-      const cv = ws.getCell(row, 4); cv.value = v; cv.fill = fill('FFFDE68A'); cv.font = { bold: true, size: 11, color: { argb: 'FF78350F' } };
-      cv.alignment = { horizontal: 'center' }; cv.border = { top: { style: 'medium', color: { argb: 'FFD97706' } }, left: { style: 'medium', color: { argb: 'FFD97706' } }, bottom: { style: 'medium', color: { argb: 'FFD97706' } }, right: { style: 'medium', color: { argb: 'FFD97706' } } };
-      if (row === R.leave) cv.dataValidation = { type: 'list', allowBlank: false, formulae: ['"Yes,No"'] };
-      else cv.dataValidation = { type: 'whole', operator: 'between', allowBlank: false, formulae: [0, 31] };
-      const cd = ws.getCell(row, 5); cd.value = d; cd.font = { size: 10, color: { argb: C.mute } }; cd.alignment = { wrapText: true, vertical: 'middle' };
-      ws.getRow(row).height = 20;
-    });
-
-    // Legend
-    r = R.p3 + 2;
-    sec(r, 'CODE LEGEND', '334155');
-    const legend = [
-      ['P', 'Present', 'P'], ['AB', 'Absent', 'AB'], ['WO', 'Weekly Off', 'WO'], ['H', 'Holiday (from location holiday list)', 'H'],
-      ['L', 'Leave', 'L'], ['HD', 'Half Day', 'HD'], ['EG', 'Early Going', 'EG'], ['P3', 'Present, No Logout', 'P3'],
-      ['P5', 'Present, No First Call', 'P5'], ['P4', 'Worked on Week-Off day', 'P4'], ['Any combination', 'e.g. P3EG, EGP3, HDP3, P3HD, P5P3, P4P3, HDEG — the day is counted once by priority AB > HD > EG > L > P4 > WO > H > P. P3 and P5 inside any code are also counted as flags.', 'P5P3'],
-      ['-', 'Before date of joining or after date of leaving — not counted', '-'],
-      ['Blue border', 'Day entered manually (Register / Biometric) for an employee who also has Breeze attendance', 'P']
-    ];
-    legend.forEach((lg, i) => {
-      const row = r + 1 + i;
-      const cc = ws.getCell(row, 2); cc.value = lg[0];
-      const cs = codeStyle(lg[2]); cc.fill = fill(cs.bg); cc.font = { bold: true, size: 10, color: { argb: cs.fg } };
-      cc.alignment = { horizontal: 'center' }; cc.border = box;
-      if (lg[0] === 'Blue border') { const bl = { style: 'medium', color: { argb: 'FF2563EB' } }; cc.border = { top: bl, left: bl, bottom: bl, right: bl }; }
-      ws.mergeCells(row, 3, row, 14);
-      const cd = ws.getCell(row, 3); cd.value = lg[1]; cd.font = { size: 10, color: { argb: C.ink } };
-    });
-
-    // Calculation explanation
-    r = r + legend.length + 2;
-    sec(r, 'HOW THE CALCULATION WORKS', C.grpPay);
-    const ex = [
-      ['1. Day codes', 'Each date cell is the code from the Breeze report for ' + fmtKey(model.gridDates[0]) + ' to ' + fmtKey(model.gridDates[nD - 1]) + '. On the employee\'s week-off day from the Week Off Master the code becomes WO (Leave, Absent etc. on that day are replaced), except when Breeze shows P4 in any combination (P4, P4EG, P4HD…) — that means the employee worked on the week off, so it is kept. On a holiday of the employee\'s location (holiday list from the Master file, state taken from Employee Master) the code is replaced with H. Before the date of joining (DOJ from Employee Master) and after the date of leaving (DOL from Employee Master, else the "INACTIVE- date" in the Breeze name) the cell shows "-" and is not counted.'],
-      ['2. Day Count', 'Every day is counted once, also for combined codes, by priority: Absent (AB) > Half Day (HD) > Early Going (EG) > Leave (L) > WO Worked (P4) > WO > Holiday (H) > Present (any other code with P). Example: P3EG = Early Going, HDP3 = Half Day, P5P3 = Present. TOTAL = sum of these; Grand Total = filled days. If they differ the TOTAL cell turns red (unknown code).'],
-      ['3. Flags', 'No Logout (P3) and No First Call (P5) are counted wherever they appear, inside any combination (P3EG, HDP3, P5P3...). They do not change the day type; they only drive the Auto Logout Deduction rule.'],
-      ['4. Deductions', 'Half Day Deduction = Half Day × 0.5.   Leave Deduction = Leave Taken if rule "Leave is paid" = No, else 0.   Early Going Deduction = INT(Early Going ÷ rule value).   Auto Logout Deduction = INT(No Logout ÷ rule value).'],
-      ['5. Payable Days as per Breeze', '= TOTAL − Absent − Half Day Deduction − Leave Deduction − Early Going Deduction − Auto Logout Deduction.   A day with HD in any code (HD, P3HD, P4HD…) is present but paid 0.5. A day with EG in any code (EG, P3EG, P4EG…) is present, and every ' + model.opts.egN + ' EG days cut 1 day' + (model.opts.egN ? '' : ' (rule off)') + '. Absent counts 0' + (model.opts.leavePaid ? '.' : '; Leave is deducted.')],
-      ...(model.fullMonth ? [
-        ['6. Full month', 'The Breeze report covers the full month (' + fmtKey(model.gridDates[0]) + ' to ' + fmtKey(model.gridDates[nD - 1]) + '), so every day is taken from actual attendance. No days are assumed in advance and there is no previous month adjustment.']
-      ] : [
-        ['6. Assumed days', 'Attendance is taken till ' + pad(model.cutoff) + '/' + pad(model.month) + '. Days ' + asLbl + ' (' + (model.dim - model.cutoff) + ' days) are added as payable in advance. For an employee who left, only days up to the leaving date are added.'],
-        ['7. Previous month status', model.prevDates.length ? 'Previous month days ' + prevLbl + ' were paid in advance last month. Their actual status from Breeze is checked now: Absent = −1, Half Day = −0.5' + (model.opts.leavePaid ? '' : ', Leave = −1') + ', others = 0. That total is in this column.' : 'Enter the adjustment for the previous month\'s advance days here (no previous month data was uploaded). Absent = −1, Half Day = −0.5.']
-      ]),
-      [(model.fullMonth ? '7' : '8') + '. Final Payable Days', model.fullMonth ? '= Payable Days as per Breeze + Other Adjustment + MELA-EDF.   Yellow columns are for manual entry.' : '= Payable Days as per Breeze + Other Adjustment + MELA-EDF + Previous Month Status + Assumed days.   Yellow columns are for manual entry.']
-    ];
-    ex.forEach((e, i) => {
-      const row = r + 1 + i;
-      ws.mergeCells(row, 2, row, 4); ws.mergeCells(row, 5, row, 30);
-      const a = ws.getCell(row, 2); a.value = e[0]; a.font = { bold: true, size: 10, color: { argb: C.navy } };
-      a.alignment = { vertical: 'top', wrapText: true }; a.fill = fill('FFF1F5F9'); a.border = box;
-      const b = ws.getCell(row, 5); b.value = e[1]; b.font = { size: 10, color: { argb: C.ink } };
-      b.alignment = { vertical: 'top', wrapText: true }; b.border = box;
-      ws.getRow(row).height = 34;
-    });
-    // worked example (first employee)
-    if (model.rows.length) {
-      const x = model.rows.find(z => z.counts.HD || z.counts.AB) || model.rows[0];
-      const row = r + ex.length + 2;
-      ws.mergeCells(row, 2, row, 4); ws.mergeCells(row, 5, row, 30);
-      const a = ws.getCell(row, 2); a.value = 'Example: ' + x.name; a.font = { bold: true, size: 10, color: { argb: 'FF065F46' } };
-      a.fill = fill('FFD1FAE5'); a.alignment = { vertical: 'top', wrapText: true };
-      const b = ws.getCell(row, 5);
-      const n = v => (Math.round(v * 100) / 100).toString();
-      b.value = 'TOTAL ' + x.total + ' − Absent ' + x.counts.AB + ' − Half Day Ded. ' + n(x.hdDed) + ' − Leave Ded. ' + n(x.lDed) + ' − EG Ded. ' + x.egDed + ' − Auto Logout Ded. ' + x.p3Ded +
-        ' = Payable ' + n(x.payable) + (model.fullMonth ? ' = Final ' + n(x.final) + ' days (full month).' : ';   + Previous month ' + n(x.prevAdj) + ' + Assumed ' + x.assumed + ' = Final ' + n(x.final) + ' days.');
-      b.font = { size: 10, bold: true, color: { argb: 'FF065F46' } }; b.fill = fill('FFECFDF5'); b.alignment = { vertical: 'top', wrapText: true };
-      ws.getRow(row).height = 24;
+    // note pointing to the rules sheet
+    {
+      const nr = totRow + 2;
+      ws.mergeCells(nr, 1, nr, ID.length);
+      const c = ws.getCell(nr, 1);
+      c.value = 'Payroll rules, code legend and how the calculation works → see the last sheet "' + RULES_SHEET + '".';
+      c.font = { italic: true, size: 10, color: { argb: 'FF1D4ED8' } }; c.alignment = { vertical: 'middle', indent: 1 };
+      ws.getRow(nr).height = 22;
     }
 
     /* ---- Holidays sheet ---- */
@@ -1296,6 +1351,157 @@ tbody tr{transition:background .2s}
         row.getCell(3).fill = fill(CODE_STYLE.H.bg);
       });
     });
+
+    /* ---- Rules & Calculation sheet (last sheet) ---- */
+    const rs = wb.addWorksheet(RULES_SHEET, { views: [{ showGridLines: false }], properties: { defaultRowHeight: 18 },
+      pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+    idW.forEach((w, i) => { rs.getColumn(i + 1).width = w + 2; });
+    rs.mergeCells(1, 1, 1, ID.length);
+    { const t1 = rs.getCell(1, 1); t1.value = 'PAYROLL RULES & CALCULATION  —  ' + mName.toUpperCase() + ' ' + model.year;
+      t1.font = { name: 'Calibri', size: 15, bold: true, color: { argb: C.white } }; t1.fill = fill(C.navy); t1.alignment = { vertical: 'middle', indent: 1 }; rs.getRow(1).height = 30;
+      rs.mergeCells(2, 1, 2, ID.length);
+      const t2 = rs.getCell(2, 1); t2.value = 'Used by every formula in the sheet "' + ws.name + '"   ·   Generated on ' + nowIST();
+      t2.font = { size: 10, color: { argb: 'FFCBD5E1' } }; t2.fill = fill(C.navy2); t2.alignment = { vertical: 'middle', indent: 1 }; rs.getRow(2).height = 20; }
+    const LC = ID.length; // last column of the block = 9 (I)
+    const lineH = (text, chars) => Math.max(24, Math.ceil(String(text).length / chars) * 14 + 10);
+    const thinL = { style: 'thin', color: { argb: 'FFE2E8F0' } };
+    const cellBox = { top: thinL, left: thinL, bottom: thinL, right: thinL };
+    const sec = (row, title, sub, color) => {
+      rs.mergeCells(row, 1, row, LC);
+      const c = rs.getCell(row, 1);
+      c.value = title + (sub ? '   ·   ' + sub : '');
+      c.font = { bold: true, size: 12, color: { argb: C.white } };
+      c.fill = fill(color || C.navy); c.alignment = { vertical: 'middle', indent: 1 };
+      rs.getRow(row).height = 28;
+    };
+    const head = (row, cols) => {
+      cols.forEach(([c1, c2, v, al]) => {
+        if (c2 > c1) rs.mergeCells(row, c1, row, c2);
+        const c = rs.getCell(row, c1); c.value = v;
+        c.font = { bold: true, size: 9.5, color: { argb: 'FF475569' } }; c.fill = fill('FFF1F5F9');
+        c.alignment = { vertical: 'middle', horizontal: al || 'left', indent: al ? 0 : 1 }; c.border = cellBox;
+      });
+      rs.getRow(row).height = 20;
+    };
+    let r = ruleTop;
+
+    // 1) Payroll rules
+    sec(r, 'PAYROLL RULES', 'Change a yellow value — every formula in the attendance sheet updates');
+    head(r + 1, [[1, 3, 'Rule'], [4, 4, 'Value', 'center'], [5, LC, 'What it means']]);
+    const rules = [
+      [R.leave, 'Pay for Leave (L) days', model.opts.leavePaid ? 'Yes' : 'No', 'No = every Leave (L) day is deducted (Leave Deduction column).  Yes = leave day is paid.'],
+      [R.eg, 'Early Going (EG) days per 1-day cut', model.opts.egN, '3 = every 3 Early Going days cut 1 day (whole days only).  0 = no deduction.'],
+      [R.p3, 'No Logout (P3) days per 1-day cut', model.opts.p3N, '3 = every 3 No Logout days cut 1 day (whole days only).  0 = rule off, no deduction.'],
+      [R.p5, 'Days cut per First Call miss (P5)', model.opts.p5Val || 0, '1 = every day with P5 (first call missed) cuts 1 full day.  0.5 = half day.  0 = no deduction.']
+    ];
+    const orange = { style: 'medium', color: { argb: 'FFD97706' } };
+    rules.forEach(([row, label, v, d]) => {
+      rs.mergeCells(row, 1, row, 3); rs.mergeCells(row, 5, row, LC);
+      const ca = rs.getCell(row, 1); ca.value = label;
+      ca.font = { bold: true, size: 10.5, color: { argb: C.ink } }; ca.alignment = { vertical: 'middle', indent: 1 }; ca.border = cellBox; ca.fill = fill(C.white);
+      const cv = rs.getCell(row, 4); cv.value = v;
+      cv.fill = fill('FFFDE68A'); cv.font = { bold: true, size: 12, color: { argb: 'FF78350F' } };
+      cv.alignment = { horizontal: 'center', vertical: 'middle' }; cv.border = { top: orange, left: orange, bottom: orange, right: orange };
+      if (row === R.leave) cv.dataValidation = { type: 'list', allowBlank: false, formulae: ['"Yes,No"'], showErrorMessage: true, error: 'Choose Yes or No' };
+      else if (row === R.p5) cv.dataValidation = { type: 'decimal', operator: 'between', allowBlank: false, formulae: [0, 1], showErrorMessage: true, error: 'Enter 0, 0.5 or 1' };
+      else cv.dataValidation = { type: 'whole', operator: 'between', allowBlank: false, formulae: [0, 31], showErrorMessage: true, error: 'Enter a whole number from 0 to 31' };
+      const cd = rs.getCell(row, 5); cd.value = d;
+      cd.font = { size: 10, color: { argb: 'FF334155' } }; cd.alignment = { wrapText: true, vertical: 'middle', indent: 1 }; cd.border = cellBox;
+      rs.getRow(row).height = 30;
+    });
+
+    // sandwich rule (applied by the tool on the day codes — not a formula)
+    {
+      const row = R.p5 + 1;
+      rs.mergeCells(row, 1, row, 3); rs.mergeCells(row, 5, row, LC);
+      const ca = rs.getCell(row, 1); ca.value = 'Sandwich rule'; ca.font = { bold: true, size: 10.5, color: { argb: C.ink } }; ca.alignment = { vertical: 'middle', indent: 1 }; ca.border = cellBox;
+      const cv = rs.getCell(row, 4); cv.value = model.opts.sandwich ? 'On' : 'Off';
+      cv.fill = fill(model.opts.sandwich ? 'FFFECACA' : 'FFF1F5F9'); cv.font = { bold: true, size: 12, color: { argb: model.opts.sandwich ? 'FF7F1D1D' : 'FF64748B' } };
+      cv.alignment = { horizontal: 'center', vertical: 'middle' }; cv.border = cellBox;
+      const cd = rs.getCell(row, 5); cd.value = 'Week off / holiday days with Absent or Leave on BOTH sides become AB (red cells with dark border). Set in the tool before export — changing this cell does not recalculate.';
+      cd.font = { size: 10, color: { argb: 'FF334155' } }; cd.alignment = { wrapText: true, vertical: 'middle', indent: 1 }; cd.border = cellBox;
+      rs.getRow(row).height = 34;
+    }
+
+    // 2) Code legend — two codes per row, long notes on a full row
+    r = R.p5 + 4;
+    sec(r, 'CODE LEGEND', 'Colours used in the date columns', 'FF334155');
+    const shortL = [['P', 'Present'], ['AB', 'Absent'], ['WO', 'Weekly Off'], ['H', 'Holiday (location list)'], ['L', 'Leave (deducted if rule = No)'],
+      ['HD', 'Half Day — paid 0.5'], ['EG', 'Early Going — 3 EG = 1 day cut'], ['P3', 'Present, No Logout'], ['P5', 'First call missed — 1 day cut'], ['P4', 'Worked on Week-Off day'], ['PL', 'Paid Leave — always paid (comp-off)'], ['-', 'Not counted (before DOJ / after DOL)']];
+    const longL = [['P5P3', 'Any combination', 'P3EG, EGP3, HDP3, P3HD, P5P3, P4P3, HDEG… — each day is counted once by priority AB > HD > EG > L > P4 > WO > H > P. P3 / P5 inside any code are also counted as flags.'],
+      ['P', 'Blue border', 'Day entered manually (Register / Biometric) for an employee who also has Breeze attendance.'],
+      ['AB', 'Sandwich AB', 'Week off / holiday turned into Absent by the sandwich rule (absent or leave the day before AND the day after).'],
+      ['PL', 'Edited', 'Day changed by hand on the dashboard (purple border), e.g. Absent → PL as comp-off for a P4 day. Remarks show every change (old → new).']];
+    const chip = (cell, code, label) => {
+      const cs = codeStyle(code); cell.value = label || code; cell.fill = fill(cs.bg);
+      cell.font = { bold: true, size: 10, color: { argb: cs.fg } }; cell.alignment = { horizontal: 'center', vertical: 'middle' }; cell.border = cellBox;
+    };
+    let lr = r + 1;
+    for (let i = 0; i < shortL.length; i += 2) {
+      [[shortL[i], 1, 2, 3], [shortL[i + 1], 4, 5, LC]].forEach(([it, cc, m1, m2]) => {
+        if (!it) return;
+        chip(rs.getCell(lr, cc), it[0]);
+        rs.mergeCells(lr, m1, lr, m2);
+        const t = rs.getCell(lr, m1); t.value = it[1]; t.font = { size: 10, color: { argb: C.ink } };
+        t.alignment = { vertical: 'middle', indent: 1 }; t.border = cellBox;
+      });
+      rs.getRow(lr).height = 22; lr++;
+    }
+    longL.forEach(([code, label, text]) => {
+      chip(rs.getCell(lr, 1), code, label);
+      if (label === 'Sandwich AB') { const rb = { style: 'medium', color: { argb: 'FF7F1D1D' } }; const sc = rs.getCell(lr, 1); sc.border = { top: rb, left: rb, bottom: rb, right: rb }; sc.fill = fill('FFFCA5A5'); sc.font = { bold: true, size: 10, color: { argb: 'FF7F1D1D' } }; }
+      if (label === 'Edited') { const pb = { style: 'medium', color: { argb: 'FF7C3AED' } }; rs.getCell(lr, 1).border = { top: pb, left: pb, bottom: pb, right: pb }; }
+      if (label === 'Blue border') rs.getCell(lr, 1).border = { top: { style: 'medium', color: { argb: 'FF2563EB' } }, left: { style: 'medium', color: { argb: 'FF2563EB' } }, bottom: { style: 'medium', color: { argb: 'FF2563EB' } }, right: { style: 'medium', color: { argb: 'FF2563EB' } } };
+      rs.mergeCells(lr, 2, lr, LC);
+      const t = rs.getCell(lr, 2); t.value = text; t.font = { size: 10, color: { argb: C.ink } };
+      t.alignment = { vertical: 'middle', wrapText: true, indent: 1 }; t.border = cellBox;
+      rs.getRow(lr).height = lineH(text, 118); lr++;
+    });
+
+    // 3) How the calculation works
+    r = lr + 1;
+    sec(r, 'HOW THE CALCULATION WORKS', model.fullMonth ? 'Full month — actual attendance' : 'Cut-off mode', C.grpPay);
+    const ex = [
+      ['1. Day codes', 'Each date cell is the code from the Breeze report for ' + fmtKey(model.gridDates[0]) + ' to ' + fmtKey(model.gridDates[nD - 1]) + '. On the employee\'s week-off day (Week Off Master) the code becomes WO — Leave or Absent on that day is replaced — except when Breeze shows P4 in any combination (P4, P4EG, P4HD…), which means the employee worked on the week off. On a holiday of the employee\'s location the code becomes H. Before DOJ and after DOL the cell shows "-" and is not counted.'],
+      ['2. Day count', 'Every day is counted once, also for combined codes, by priority: Absent > Half Day > Early Going > Paid Leave (PL) > Leave > WO Worked (P4) > WO > Holiday > Present. PL is always paid; L is deducted when the leave rule = No. Example: P3EG = Early Going, HDP3 = Half Day, P5P3 = Present. TOTAL = sum of these; Grand Total = filled days. If they differ, the TOTAL cell turns red (unknown code).'],
+      ['2a. Dashboard edits', 'Any day can be changed on the dashboard (click an employee in the preview). Edited days have a purple border, are listed in Remarks (old → new) and are never changed by the sandwich rule. Comp-off: when the employee worked on a week off (P4), an Absent / Leave day changed to PL or WO is shown as comp-off in Remarks and counted in "Comp-off Given". Other Adjustment and MELA-EDF can also be entered on the dashboard.'],
+      ['3. Flags', 'No Logout (P3) and No First Call (P5) are counted wherever they appear, inside any combination (P5P3, HDP5…). They do not change the day type; they drive the Auto Logout and First Call Miss deductions.'],
+      ['3a. Sandwich rule', model.opts.sandwich ? 'A week off or holiday (or a run of them, e.g. Saturday + Sunday) with Absent or Leave on the working day before AND the working day after becomes AB. Example: Friday AB, Saturday WO, Sunday WO, Monday L → Saturday and Sunday become AB. The first and last day of the month are not sandwiched because the day outside the month is unknown.' : 'Off — week offs and holidays are never changed to AB.'],
+      ['4. Deductions', 'Half Day Deduction = Half Day × 0.5.   Leave Deduction = Leave Taken when "Pay for Leave (L) days" = No.   Early Going Deduction = INT(Early Going ÷ rule value).   Auto Logout Deduction = INT(No Logout ÷ rule value).   First Call Miss Deduction = No First Call (P5) × rule value.'],
+      ['5. Payable days', '= TOTAL − Absent − Half Day Deduction − Leave Deduction − Early Going Deduction − Auto Logout Deduction − First Call Miss Deduction.'],
+      ...(model.fullMonth ? [
+        ['6. Full month', 'The Breeze report covers the full month (' + fmtKey(model.gridDates[0]) + ' to ' + fmtKey(model.gridDates[nD - 1]) + '), so every day is actual attendance. No days are assumed in advance and there is no previous month adjustment.']
+      ] : [
+        ['6. Assumed days', 'Attendance is taken till ' + pad(model.cutoff) + '/' + pad(model.month) + '. Days ' + asLbl + ' (' + (model.dim - model.cutoff) + ' days) are paid in advance. For an employee who left, only days up to the leaving date are added.'],
+        ['7. Previous month', model.prevDates.length ? 'Days ' + prevLbl + ' were paid in advance last month. Their actual status is checked now: Absent = −1, Half Day = −0.5' + (model.opts.leavePaid ? '' : ', Leave = −1') + ', others = 0.' : 'Enter the adjustment for the previous month\'s advance days (no previous month report was uploaded). Absent = −1, Half Day = −0.5.']
+      ]),
+      [(model.fullMonth ? '7' : '8') + '. Final payable days', model.fullMonth ? '= Payable Days as per Breeze + Other Adjustment + MELA-EDF.   Yellow columns are for manual entry.' : '= Payable Days as per Breeze + Other Adjustment + MELA-EDF + Previous Month Status + Assumed days.   Yellow columns are for manual entry.'],
+      ['Manual entries', 'Employees from the Manual User sheet are entered in the tool (light blue Emp Code and Name). Remarks show "Based on Register Manual Entries" or "Based on Biometric Attendance Detail". If the employee is also in Breeze, only the manually entered days (blue border) replace Breeze.']
+    ];
+    ex.forEach((e, i) => {
+      const row = r + 1 + i;
+      rs.mergeCells(row, 1, row, 2); rs.mergeCells(row, 3, row, LC);
+      const a = rs.getCell(row, 1); a.value = e[0];
+      a.font = { bold: true, size: 10, color: { argb: C.navy } }; a.alignment = { vertical: 'middle', wrapText: true, indent: 1 };
+      a.fill = fill('FFF1F5F9'); a.border = cellBox;
+      const b = rs.getCell(row, 3); b.value = e[1];
+      b.font = { size: 10, color: { argb: C.ink } }; b.alignment = { vertical: 'middle', wrapText: true, indent: 1 }; b.border = cellBox;
+      rs.getRow(row).height = lineH(e[1], 112);
+    });
+    if (model.rows.length) {
+      const x = model.rows.find(z => z.sandwichDays && z.sandwichDays.length && z.counts.P5) || model.rows.find(z => z.counts.P5) || model.rows.find(z => z.counts.HD || z.counts.AB) || model.rows[0];
+      const row = r + ex.length + 2;
+      rs.mergeCells(row, 1, row, 2); rs.mergeCells(row, 3, row, LC);
+      const nn = v => (Math.round(v * 100) / 100).toString();
+      const a = rs.getCell(row, 1); a.value = 'Example';
+      a.font = { bold: true, size: 10, color: { argb: 'FF065F46' } }; a.fill = fill('FFD1FAE5'); a.alignment = { vertical: 'middle', indent: 1 }; a.border = cellBox;
+      const b = rs.getCell(row, 3);
+      b.value = x.name + ':  TOTAL ' + x.total + ' − Absent ' + x.counts.AB + ' − Half Day Ded. ' + nn(x.hdDed) + ' − Leave Ded. ' + nn(x.lDed) + ' − EG Ded. ' + x.egDed + ' − Auto Logout Ded. ' + x.p3Ded + ' − First Call Ded. ' + nn(x.p5Ded || 0) +
+        ' = Payable ' + nn(x.payable) + (model.fullMonth ? '  →  Final ' + nn(x.final) + ' days.' : ';  + Previous month ' + nn(x.prevAdj) + ' + Assumed ' + x.assumed + '  →  Final ' + nn(x.final) + ' days.');
+      b.font = { size: 10, bold: true, color: { argb: 'FF065F46' } }; b.fill = fill('FFECFDF5');
+      b.alignment = { vertical: 'middle', wrapText: true, indent: 1 }; b.border = cellBox;
+      rs.getRow(row).height = lineH(b.value, 105);
+    }
 
     return wb;
   }
@@ -1360,7 +1566,7 @@ function init(kind){
     const best = months.slice().sort((a,b)=>b.count-a.count)[0];
     $('#sMonth').innerHTML = months.map(m => '<option value="'+m.ym+'"'+(m===best?' selected':'')+'>'+m.label+' ('+m.count+' days in report)</option>').join('');
     fillCut();
-    loadManual();
+    loadManual(); loadEdits();
   }
   run();
 }
@@ -1376,8 +1582,8 @@ function fillCut(){
   for (let d = dim - 1; d >= 15; d--) h += '<option value="'+d+'"'+(d===def?' selected':'')+'>Cut-off '+String(d).padStart(2,'0')+' (assume '+String(d+1).padStart(2,'0')+'–'+dim+')</option>';
   $('#sCut').innerHTML = h;
 }
-['#sMonth'].forEach(s => $(s).addEventListener('change', () => { fillCut(); loadManual(); run(); }));
-['#sCut','#sLeave','#sEG','#sP3','#sHide','#sUnm'].forEach(s => $(s).addEventListener('change', run));
+['#sMonth'].forEach(s => $(s).addEventListener('change', () => { fillCut(); loadManual(); loadEdits(); run(); }));
+['#sCut','#sLeave','#sEG','#sP3','#sP5','#sSand','#sHide','#sUnm'].forEach(s => $(s).addEventListener('change', run));
 $('#q').addEventListener('input', renderPreview);
 $('#flt').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; S.filter=b.dataset.f; document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b)); renderPreview(); });
 
@@ -1396,8 +1602,8 @@ function syncMode(){
 function opts(){
   const ym = $('#sMonth').value;
   return { year:+ym.slice(0,4), month:+ym.slice(5), cutoff:+$('#sCut').value, leavePaid:$('#sLeave').value==='1',
-    egN:+$('#sEG').value, p3N:$('#sP3').checked ? 3 : 0, hideTest:$('#sHide').checked, includeUnmatched:$('#sUnm').checked,
-    prevBreeze: isFull() ? null : S.prev, holidayMap:S.holMap, manualEntries: manualEntries(), matches:S.matches, matchInfo:S.matchInfo };
+    egN:+$('#sEG').value, p3N:$('#sP3').checked ? 3 : 0, p5Val:+$('#sP5').value, sandwich:$('#sSand').checked, hideTest:$('#sHide').checked, includeUnmatched:$('#sUnm').checked,
+    prevBreeze: isFull() ? null : S.prev, edits: S.edits, adj: S.adj, holidayMap:S.holMap, manualEntries: manualEntries(), matches:S.matches, matchInfo:S.matchInfo };
 }
 
 function locations(){
@@ -1420,7 +1626,7 @@ function run(){
   Object.keys(S.holMap).forEach(l => { if (!locs[l]) delete S.holMap[l]; });
   S.exported = false;
   S.model = A.buildModel(S.breeze, S.master, opts());
-  syncMode(); renderHol(locs); renderMatch(); renderManual(); renderPreview(); renderNotes(); countUps(); updateFlow(); maybeReady();
+  syncMode(); renderHol(locs); renderMatch(); renderManual(); renderPreview(); renderNotes(); countUps(); updateFlow(); maybeReady(); if (S.edCode) renderEditor();
 }
 
 /* ---- holiday mapping ---- */
@@ -1473,26 +1679,58 @@ function renderMatch(){
 /* ---- preview ---- */
 const STY = A.CODE_STYLE;
 const hex = a => '#'+a.slice(2);
-function chip(c){ const s=A.codeStyle(c||''); return '<i style="background:'+hex(s.bg)+';color:'+hex(s.fg)+'" title="'+esc(c||'blank')+'">'+esc((c||'').replace('P5P3','P5+').slice(0,3))+'</i>'; }
+function chip(c, sw, ed){ const s=A.codeStyle(c||''); return '<i'+(ed?' class="ed"':'')+' style="background:'+(sw?'#fca5a5':hex(s.bg))+';color:'+(sw?'#7f1d1d':hex(s.fg))+(sw?';box-shadow:inset 0 0 0 2px #7f1d1d':'')+'" title="'+esc(sw?'AB — sandwich rule':(c||'blank'))+'">'+esc((c||'').replace('P5P3','P5+').slice(0,3))+'</i>'; }
 const n = v => (Math.round(v*100)/100).toLocaleString('en-IN');
 function needs(r){ return !r.matched || /Unknown|blank|check/.test(r.remarks) || r.grand !== r.total; }
+function fillFilters(){
+  const rows = S.model.rows;
+  const opt = (id, vals, label) => { const el = $(id), cur = el.value; const list = [...new Set(vals.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+    el.innerHTML = '<option value="">' + label + '</option>' + list.map(v => '<option' + (v === cur ? ' selected' : '') + '>' + esc(v) + '</option>').join(''); if (cur && !list.includes(cur)) el.value = ''; };
+  opt('#fLoc', rows.map(r => r.location || r.state), 'All locations');
+  opt('#fCo', rows.map(r => r.company || (r.matched ? '' : 'Not in master')), 'All companies');
+  opt('#fDes', rows.map(r => (r.desig || '').replace(/\s*-\s*(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day$/i, '')), 'All designations');
+  opt('#fHead', rows.map(r => r.head), 'All reporting heads');
+}
 function renderPreview(){
   const md = S.model; if (!md) return;
+  fillFilters();
   const q = $('#q').value.trim().toLowerCase();
-  let rows = md.rows.filter(r => !q || (r.name+' '+r.code+' '+r.head+' '+r.state).toLowerCase().includes(q));
+  const fl = $('#fLoc').value, fc = $('#fCo').value, fd = $('#fDes').value, fh = $('#fHead').value;
+  let rows = md.rows.filter(r => !q || (r.name+' '+r.code+' '+r.head+' '+r.state+' '+(r.company||'')).toLowerCase().includes(q));
+  if (fl) rows = rows.filter(r => (r.location || r.state) === fl);
+  if (fc) rows = rows.filter(r => (r.company || (r.matched ? '' : 'Not in master')) === fc);
+  if (fd) rows = rows.filter(r => (r.desig || '').replace(/\s*-\s*(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day$/i, '') === fd);
+  if (fh) rows = rows.filter(r => r.head === fh);
   if (S.filter==='att') rows = rows.filter(needs);
   if (S.filter==='inact') rows = rows.filter(r=>r.status==='Inactive');
   if (S.filter==='nm') rows = rows.filter(r=>!r.matched);
   if (S.filter==='man') rows = rows.filter(r=>r.manual);
-  $('#cnt').textContent = rows.length + ' of ' + md.rows.length + ' employees';
+  if (S.filter==='sw') rows = rows.filter(r=>r.sandwichDays && r.sandwichDays.length);
+  if (S.filter==='ed') rows = rows.filter(r=>(r.editedDays && r.editedDays.length) || r.other || r.mela);
+  if (S.filter==='co') rows = rows.filter(r=>r.counts.P4);
+  if (S.sort.key) {
+    const k = S.sort.key, d = S.sort.dir;
+    const val = r => k === 'name' ? r.name : k === 'location' ? (r.location || r.state) + ' ' + (r.company || '') : (k === 'AB' || k === 'P4') ? r.counts[k] : (r[k] || 0);
+    rows = rows.slice().sort((a, b) => { const x = val(a), y = val(b); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * d; });
+  }
+  document.querySelectorAll('#pHead th.sortable').forEach(th => { th.classList.toggle('asc', th.dataset.sort === S.sort.key && S.sort.dir === 1); th.classList.toggle('desc', th.dataset.sort === S.sort.key && S.sort.dir === -1); });
+  const tf = rows.reduce((a, r) => a + r.final, 0);
+  $('#cnt').innerHTML = rows.length + ' of ' + md.rows.length + ' employees · <b>' + n(tf) + '</b> final days';
+  const ain = (r, f) => '<input class="adj' + (r[f] ? ' has' : '') + '" data-adj="' + esc(r.adjKey || r.code) + '" data-f="' + f + '" value="' + (r[f] ? r[f] : '') + '" placeholder="0" inputmode="decimal" title="' + (f === 'other' ? 'Other Adjustment' : 'MELA - EDF') + ' (days)">';
   $('#pBody').innerHTML = rows.map(r =>
-    '<tr><td><b>'+esc(r.name)+'</b>'+(r.manual?' <span class="badge b-blu">Manual</span>':'')+'<div class="hint mono">'+esc(r.code)+' · '+esc(r.desig)+(r.status==='Inactive'?' · <span style="color:#b91c1c;font-weight:700">Inactive</span>':'')+'</div></td>'+
+    '<tr data-code="'+esc(r.code)+'" data-mk="'+esc(r.mkey||'')+'" title="Click to change days"><td><b>'+esc(r.name)+'</b>'+(r.manual?' <span class="badge b-blu">Manual</span>':'')+(r.editedDays&&r.editedDays.length?' <span class="badge" style="background:#ede9fe;color:#5b21b6">Edited '+r.editedDays.length+'</span>':'')+(r.compOff?' <span class="badge" style="background:#d1fae5;color:#065f46">Comp-off '+r.compOff+'</span>':'')+'<div class="hint mono">'+esc(r.code)+' · '+esc(r.desig)+(r.status==='Inactive'?' · <span style="color:#b91c1c;font-weight:700">Inactive</span>':'')+'</div></td>'+
     '<td>'+esc(r.location)+'<div class="hint">'+(r.matched?esc(r.company):'<span class="badge b-red">Not in master</span>')+'</div></td>'+
-    '<td><div class="strip">'+md.gridDates.map(k=>chip(r.cells[k])).join('')+'</div></td>'+
-    '<td class="num" style="color:#b91c1c">'+r.counts.AB+'</td><td class="num">'+n(r.payable)+'</td>'+(md.fullMonth ? '' : '<td class="num">'+(md.prevDates.length?n(r.prevAdj):'<span class="hint">—</span>')+'</td><td class="num">'+r.assumed+'</td>')+
-    '<td class="num" style="color:#047857;font-size:14px">'+n(r.final)+'</td><td class="hint" style="max-width:240px">'+esc(r.remarks)+'</td></tr>').join('') ||
-    '<tr><td colspan="9" class="hint" style="padding:20px">No employees match this filter.</td></tr>';
+    '<td><div class="strip">'+md.gridDates.map(k=>chip(r.cells[k], r.sandwichDays && r.sandwichDays.includes(k), r.editedDays && r.editedDays.some(x=>x.k===k))).join('')+'</div></td>'+
+    '<td class="num" style="color:#b91c1c">'+r.counts.AB+'</td><td class="num" style="color:#1e40af">'+(r.counts.P4||'')+'</td><td class="num">'+n(r.payable)+'</td>'+(md.fullMonth ? '' : '<td class="num">'+(md.prevDates.length?n(r.prevAdj):'<span class="hint">—</span>')+'</td><td class="num">'+r.assumed+'</td>')+
+    '<td class="num">'+ain(r,'other')+'</td><td class="num">'+ain(r,'mela')+'</td>'+
+    '<td class="num" style="color:#047857;font-size:14px">'+n(r.final)+'</td><td class="hint rem">'+esc(r.remarks)+'</td></tr>').join('') ||
+    '<tr><td colspan="12" class="hint" style="padding:20px">No employees match this filter.</td></tr>';
 }
+$('#pHead').addEventListener('click', e => { const th = e.target.closest('th.sortable'); if (!th) return; const k = th.dataset.sort; S.sort = S.sort.key === k ? { key: k, dir: -S.sort.dir } : { key: k, dir: (k === 'name' || k === 'location') ? 1 : -1 }; renderPreview(); });
+['#fLoc','#fCo','#fDes','#fHead'].forEach(id => $(id).addEventListener('change', renderPreview));
+$('#fClear').addEventListener('click', () => { ['#fLoc','#fCo','#fDes','#fHead'].forEach(id => $(id).value = ''); $('#q').value = ''; S.sort = { key: '', dir: 1 }; renderPreview(); });
+$('#pBody').addEventListener('change', e => { const i = e.target.closest('input.adj'); if (i) setAdj(i.dataset.adj, i.dataset.f, i.value); });
+$('#pBody').addEventListener('keydown', e => { const i = e.target.closest('input.adj'); if (i && e.key === 'Enter') i.blur(); });
 function renderNotes(){
   const md = S.model, rows = md.rows;
   const mName = A.MONTHS[md.month-1];
@@ -1500,6 +1738,11 @@ function renderNotes(){
   const notes = [];
   if (md.missingDates.length) notes.push(['err','<b>'+md.missingDates.length+' date(s) are not in the Breeze report</b> ('+md.missingDates.map(A.fmtKey).slice(0,6).join(', ')+(md.missingDates.length>6?'…':'')+'). These cells will be blank. Download the report for the full range or lower the cut-off.']);
   if (md.ignoredAfterCutoff.length) notes.push(['info','The report also has '+A.fmtKey(md.ignoredAfterCutoff[0])+' to '+A.fmtKey(md.ignoredAfterCutoff[md.ignoredAfterCutoff.length-1])+'. As per cut-off these days are paid as "Assumed" and will be checked next month. Choose "Full month" to use the actual codes instead.']);
+  const swR = rows.filter(r=>r.sandwichDays && r.sandwichDays.length), p5R = rows.filter(r=>r.counts.P5);
+  const edR = rows.filter(r=>r.editedDays && r.editedDays.length), adR = rows.filter(r=>r.other || r.mela), coR = rows.reduce((a,r)=>a+(r.compOff||0),0);
+  notes.push(['info', (edR.length || adR.length) ? '<b>Dashboard edits:</b> ' + edR.reduce((a,r)=>a+r.editedDays.length,0) + ' day(s) changed for ' + edR.length + ' employee(s)' + (coR ? ' (' + coR + ' comp-off)' : '') + (adR.length ? ', Other / MELA entered for ' + adR.length + ' employee(s)' : '') + '. Use the <b>Edited</b> filter to see them. <a href="#" id="clearEdits" style="font-weight:700;color:#b91c1c">Undo all edits</a>' : '<b>Tip:</b> click any employee in the table below to change a day — e.g. give PL or WO for a P4 (worked on week off) day.']);
+  if (md.opts.sandwich) notes.push(['info', '<b>Sandwich rule:</b> ' + swR.reduce((a,r)=>a+r.sandwichDays.length,0) + ' week off / holiday day(s) set to AB for ' + swR.length + ' employee(s). Use the <b>Sandwich</b> filter below to see them (red outlined cells).']);
+  if (md.opts.p5Val) notes.push(['info', '<b>First call missed (P5):</b> ' + p5R.reduce((a,r)=>a+r.counts.P5,0) + ' day(s) for ' + p5R.length + ' employee(s) — ' + (md.opts.p5Val === 1 ? '1 day' : md.opts.p5Val + ' day') + ' cut per P5.']);
   if (md.prevDates.length) notes.push(['info','Previous month status calculated from Breeze for '+md.prevDates.map(k=>A.fmtKey(k).slice(0,5)).join(', ')+'.']);
   else if (md.allPrevDates.length) notes.push(['info','Previous month advance days ('+A.shortKey(md.allPrevDates[0])+' to '+A.shortKey(md.allPrevDates[md.allPrevDates.length-1])+') are not in the uploaded report — upload the previous month report to fill that column automatically, or enter it in Excel.']);
   if (S.master.dupPhones && S.master.dupPhones.length) notes.push(['err','<b>Same phone number on more than one employee in Employee Master:</b> ' + S.master.dupPhones.map(d=>esc(d.a.name)+' & '+esc(d.b.name)+' ('+d.phone+')').join(', ') + '. Phone numbers must be unique — please correct the master.']);
@@ -1524,16 +1767,27 @@ function renderNotes(){
     '<div class="kpi"><div class="l">Manual entries</div><div class="v">'+rows.filter(r=>r.manual).length+'</div></div>'+
     '<div class="kpi"><div class="l">Inactive / left</div><div class="v">'+rows.filter(r=>r.status==='Inactive').length+'</div></div>'+
     '<div class="kpi good"><div class="l">Total final payable days</div><div class="v">'+n(fin)+'</div></div>';
-  const lg = [['P','Present'],['AB','Absent'],['WO','Weekly Off'],['H','Holiday'],['L','Leave'],['HD','Half Day'],['EG','Early Going'],['P3','Present with flag (P3 / P5)'],['P4','Worked on WO'],['-','Before joining / after leaving']];
+  const lg = [['P','Present'],['AB','Absent'],['WO','Weekly Off'],['H','Holiday'],['L','Leave'],['HD','Half Day'],['EG','Early Going'],['P3','No Logout (P3)'],['P5','First call missed (P5)'],['SW','Sandwich AB'],['P4','Worked on WO'],['PL','Paid Leave'],['-','Before joining / after leaving']];
   $('#legend').innerHTML = lg.map(([c,t])=>{const s=A.codeStyle(c);return '<span><i style="background:'+hex(s.bg)+';color:'+hex(s.fg)+'">'+c+'</i>'+t+'</span>';}).join('');
 }
 
 
 /* ---- manual users ---- */
-const MCODES = ['P','AB','L','WO','HD','EG','H'];
-const MNAMES = {P:'Present',AB:'Absent',L:'Leave',WO:'Week Off',HD:'Half Day',EG:'Early Going',H:'Holiday'};
+const MCODES = ['P','AB','L','PL','WO','HD','EG','H'];
+const MNAMES = {P:'Present',AB:'Absent',L:'Leave',PL:'Paid Leave',WO:'Week Off',HD:'Half Day',EG:'Early Going',H:'Holiday',P4:'Worked on WO'};
 const WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-S.manual = {}; S.paint = {}; S.range = {};
+S.manual = {}; S.paint = {}; S.range = {}; S.adj = {}; S.sort = { key: '', dir: 1 }; S.edits = {}; S.edPaint = 'PL'; S.edCode = null;
+function edKey(){ return 'attb-edits-' + ($('#sMonth').value || ''); }
+function saveEdits(){ try { localStorage.setItem(edKey(), JSON.stringify(S.edits)); } catch(e) {} }
+function loadEdits(){ try { const v = localStorage.getItem(edKey()); S.edits = v ? JSON.parse(v) : {}; const a = localStorage.getItem(edKey() + '-adj'); S.adj = a ? JSON.parse(a) : {}; } catch(e) { S.edits = {}; S.adj = {}; } }
+function saveAdj(){ try { localStorage.setItem(edKey() + '-adj', JSON.stringify(S.adj)); } catch(e) {} }
+function setAdj(key, field, val){
+  const v = String(val).trim() === '' ? 0 : parseFloat(val);
+  if (isNaN(v)) { toast('Enter a number of days, e.g. 1, 0.5 or -1'); return false; }
+  const a = S.adj[key] = S.adj[key] || {}; a[field] = v;
+  if (!a.other && !a.mela) delete S.adj[key];
+  saveAdj(); run(); return true;
+}
 function msKey(){ return 'attb-manual-' + ($('#sMonth').value || ''); }
 function saveManual(){ try { localStorage.setItem(msKey(), JSON.stringify(S.manual)); } catch(e) {} }
 function loadManual(){ try { const v = localStorage.getItem(msKey()); S.manual = v ? JSON.parse(v) : {}; } catch(e) { S.manual = {}; } }
@@ -1753,6 +2007,66 @@ async function doExport(btn){
   btn.disabled = false;
 }
 $('#exportBtn').addEventListener('click', () => doExport($('#exportBtn')));
+
+/* ---- attendance editor (click an employee in the preview) ---- */
+const ECODES = ['P','AB','L','PL','WO','H','HD','EG','P4'];
+function edRow(){ return S.model ? S.model.rows.find(r => r.code === S.edCode && !(r.manual && !r.preEdit)) : null; }
+function openEditor(code){ S.edCode = code; renderEditor(); $('#editModal').classList.remove('hidden'); }
+function closeEditor(){ S.edCode = null; $('#editModal').classList.add('hidden'); }
+function renderEditor(){
+  const r = edRow(); if (!r) { closeEditor(); return; }
+  const md = S.model, c = r.counts;
+  const st = [['P','Present',c.P],['WO','Week off',c.WO],['H','Holiday',c.H],['PL','Paid leave',c.PL],['L','Leave',c.L],['HD','Half day',c.HD],['EG','Early going',c.EG],['AB','Absent',c.AB],['P4','Worked on WO',c.P4],['P5','First call miss',c.P5]].filter(x => x[2]);
+  $('#edHead').innerHTML = '<div class="who"><div class="mcheck" style="background:rgba(167,139,250,.2);border-color:rgba(196,181,253,.5)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>' +
+    '<h3 id="edTitle">' + esc(r.name) + '</h3><p>' + esc(r.code) + ' · ' + esc(r.desig || '—') + ' · ' + esc(r.location || r.state) + (r.company ? ' · ' + esc(r.company) : '') + '</p>' +
+    '<div class="edstats">' + st.map(x => '<span>' + x[1] + ' ' + x[2] + '</span>').join('') + '</div></div>' +
+    '<div class="edfinal"><small>Final payable days</small><b>' + n(r.final) + '</b><i>Payable ' + n(r.payable) + (r.other ? ' · Other ' + (r.other > 0 ? '+' : '') + n(r.other) : '') + (r.mela ? ' · MELA ' + (r.mela > 0 ? '+' : '') + n(r.mela) : '') + (r.editedDays.length ? ' · ' + r.editedDays.length + ' day(s) edited' : '') + (r.compOff ? ' · comp-off ' + r.compOff : '') + '</i></div>';
+  const p4 = md.gridDates.filter(k => /P4/.test(r.cells[k] || ''));
+  const given = r.compOff || 0;
+  const eo = $('#edOther'), em = $('#edMela');
+  if (document.activeElement !== eo) eo.value = r.other ? r.other : '';
+  if (document.activeElement !== em) em.value = r.mela ? r.mela : '';
+  eo.classList.toggle('has', !!r.other); em.classList.toggle('has', !!r.mela);
+  $('#edTip').innerHTML = p4.length
+    ? '<div class="edtip p4"><b>Worked on week off (P4) on ' + p4.length + ' day(s):</b> ' + p4.map(k => A.fmtKey(k).slice(0,5)).join(', ') + '. <b>Comp-off given: ' + given + ' of ' + p4.length + '</b>' + (given >= p4.length ? ' ✓' : '') + '. Pick <b>PL</b> or <b>WO</b> and click an Absent / Leave day — it is recorded as comp-off in Remarks and Excel.</div>'
+    : '<div class="edtip">Pick a code and click a date. Click a changed day again with the same code to undo it. Purple = changed by you, dark red = sandwich rule.</div>';
+  $('#edPal').innerHTML = ECODES.map(x => { const s = A.codeStyle(x); return '<button data-ep="' + x + '" class="' + (x === S.edPaint ? 'on' : '') + '" style="background:' + hex(s.bg) + ';color:' + hex(s.fg) + '" title="' + MNAMES[x] + '">' + x + '</button>'; }).join('') +
+    '<span class="hint" style="margin-left:6px">' + MNAMES[S.edPaint] + '</span>';
+  const first = A.dowOf(md.gridDates[0]);
+  $('#edCal').innerHTML = WD.map(d => '<div class="dh">' + d.slice(0,3) + '</div>').join('') + '<div></div>'.repeat(first) +
+    md.gridDates.map(k => {
+      const v = r.cells[k] || ''; const ed = r.editedDays.find(x => x.k === k); const sw = r.sandwichDays && r.sandwichDays.includes(k);
+      const s = sw ? { bg: 'FFFCA5A5', fg: 'FF7F1D1D' } : A.codeStyle(v);
+      return '<div class="d' + (ed ? ' ed' : '') + (sw ? ' sw' : '') + (v === '-' ? ' na' : '') + '" data-ed="' + k + '" style="background:' + hex(s.bg) + ';color:' + hex(s.fg) + '" title="' + (ed ? 'Changed: ' + esc(ed.from) + ' → ' + esc(ed.to) : sw ? 'Sandwich rule: was ' + esc(r.preEdit[k]) : esc(v || 'blank')) + '">' +
+        '<small>' + A.fmtKey(k).slice(0,5) + '</small><b>' + esc(v || '—') + '</b>' + (ed ? '<em>was ' + esc(ed.from.replace(' (sandwich)', '')) + '</em>' : sw ? '<em>sandwich</em>' : '') + '</div>';
+    }).join('');
+}
+$('#editModal').addEventListener('click', e => {
+  if (e.target.id === 'editModal') return closeEditor();
+  const pb = e.target.closest('[data-ep]'); if (pb) { S.edPaint = pb.dataset.ep; renderEditor(); return; }
+  const day = e.target.closest('[data-ed]'); if (!day) return;
+  const r = edRow(); const k = day.dataset.ed;
+  if (r.preEdit[k] === '-') { toast('This day is outside the joining / leaving dates.'); return; }
+  const E = S.edits[r.code] = S.edits[r.code] || {};
+  if (E[k] === S.edPaint) delete E[k];
+  else if (S.edPaint === r.preEdit[k] && !(r.sandwichDays || []).includes(k) && !E[k]) return;
+  else E[k] = S.edPaint;
+  if (!Object.keys(E).length) delete S.edits[r.code];
+  saveEdits(); run();
+});
+$('#edClose').addEventListener('click', closeEditor);
+['#edOther','#edMela'].forEach(id => { $(id).addEventListener('change', e => { const r = edRow(); if (r) setAdj(r.adjKey || r.code, id === '#edOther' ? 'other' : 'mela', e.target.value); }); $(id).addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); }); });
+$('#edDone').addEventListener('click', closeEditor);
+$('#edReset').addEventListener('click', () => { const r = edRow(); if (r) { delete S.edits[r.code]; delete S.adj[r.adjKey || r.code]; saveEdits(); saveAdj(); run(); toast('Changes undone for ' + r.name); } });
+$('#pBody').addEventListener('click', e => {
+  if (e.target.closest('input.adj')) return;
+  const tr = e.target.closest('tr[data-code]'); if (!tr) return;
+  const r = S.model.rows.find(x => x.code === tr.dataset.code && (x.mkey || '') === tr.dataset.mk);
+  if (r && r.manual && !r.preEdit) { toast('Manual user — change the days in "Manual attendance users".'); $('#sec-manual').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); return; }
+  openEditor(tr.dataset.code);
+});
+$('#notes').addEventListener('click', e => { if (e.target.id === 'clearEdits') { e.preventDefault(); S.edits = {}; S.adj = {}; saveEdits(); saveAdj(); run(); toast('All dashboard edits undone.'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.edCode) closeEditor(); });
 
 /* ---- "Payroll is ready" pop-up ---- */
 function maybeReady(){
